@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>Prince ❤️ Pari</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  text-align:center;
+  color:white;
+}
+
+/* ---------- COMMON PAGE ---------- */
+.page{
+  position:absolute;
+  width:100%;
+  height:100%;
+  display:none;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+
+.show{
+  display:flex;
+}
+
+/* ---------- BEAUTIFUL BACKGROUNDS ---------- */
+.bg1{
+  background: linear-gradient(135deg,#ff758c,#ff7eb3,#ff9a9e);
+}
+
+.bg2{
+  background: linear-gradient(135deg,#ff9a9e,#fad0c4,#fad0c4);
+}
+
+.bg3{
+  background: linear-gradient(135deg,#2c3e50,#4ca1af);
+}
+
+/* ---------- TEXT ---------- */
+h1{
+  font-size:7vw;
+  margin-bottom:25px;
+}
+
+p{
+  font-size:4.5vw;
+  max-width:90%;
+}
+
+/* ---------- BUTTONS ---------- */
+button{
+  padding:15px 40px;
+  font-size:22px;
+  border:none;
+  border-radius:40px;
+  margin:15px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.yes{
+  background:#00e676;
+  color:black;
+}
+
+.no{
+  background:#ff1744;
+  color:white;
+}
+
+/* ---------- HEARTS ---------- */
+.heart{
+  position:absolute;
+  font-size:20px;
+  animation:float 6s linear infinite;
+}
+
+@keyframes float{
+  from{transform:translateY(100vh);opacity:1}
+  to{transform:translateY(-10vh);opacity:0}
+}
+
+/* ---------- LOADING TEDDY ---------- */
+.teddy{
+  font-size:90px;
+  animation:bounce 1s infinite;
+}
+
+@keyframes bounce{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-25px)}
+}
+
+/* ---------- FIREWORK ---------- */
+.firework{
+  position:absolute;
+  width:5px;
+  height:5px;
+  background:white;
+  border-radius:50%;
+  animation:explode 1s linear infinite;
+}
+
+@keyframes explode{
+  from{transform:scale(1);opacity:1}
+  to{transform:scale(12);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page bg1 show">
+  <h1>Prince ❤️ Pari</h1>
+  <p>Will they marry or not?</p>
+  <div>
+    <button class="yes" onclick="goLoading()">YES</button>
+    <button class="no">NO</button>
+  </div>
+</div>
+
+<!-- PAGE 2 (LOADING) -->
+<div id="page2" class="page bg2">
+  <div class="teddy">🧸</div>
+  <h1>Loading Love...</h1>
+</div>
+
+<!-- PAGE 3 (FINAL) -->
+<div id="page3" class="page bg3">
+  <p>
+  Dono saath me khush rahoge ❤️<br><br>
+  Dono ki shadi hojayegi 💍<br><br>
+  Prince tu bohot acha ladka hai 🤍<br><br>
+  But bas mere bare me mat janne ka try kar<br>
+  better hoga…<br><br>
+  Best of luck bro for your life ✨
+  </p>
+</div>
+
+
+<script>
+
+/* YES → Loading → Final */
+function goLoading(){
+  showPage("page2");
+
+  setTimeout(()=>{
+    showPage("page3");
+    hearts();
+    fireworks();
+  },5000);
+}
+
+function showPage(id){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("show"));
+  document.getElementById(id).classList.add("show");
+}
+
+/* Hearts animation */
+function hearts(){
+  setInterval(()=>{
+    let h=document.createElement("div");
+    h.innerHTML="❤️";
+    h.className="heart";
+    h.style.left=Math.random()*100+"vw";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+  },300);
+}
+
+/* Fireworks */
+function fireworks(){
+  setInterval(()=>{
+    let f=document.createElement("div");
+    f.className="firework";
+    f.style.left=Math.random()*100+"vw";
+    f.style.top=Math.random()*80+"vh";
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),1000);
+  },400);
+}
+
+</script>
+
+</body>
+</html>
